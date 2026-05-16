@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pentest Hardware | ESP & RF Store</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a0f1e;
+            font-family: 'Segoe UI', 'Courier New', monospace;
+            color: #e0e0e0;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #00ffc3, #00a6ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            color: #8a94b0;
+            margin-top: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .setor {
+            background: #11161f;
+            border-radius: 2rem;
+            padding: 1.8rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+            border: 1px solid #2a3342;
+        }
+
+        .setor h2 {
+            font-size: 1.8rem;
+            border-left: 6px solid #00ffc3;
+            padding-left: 1rem;
+            margin-bottom: 1.8rem;
+            color: #f0f3fa;
+        }
+
+        .produtos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.8rem;
+        }
+
+        .card {
+            background: #0f141c;
+            border-radius: 1.5rem;
+            padding: 1.2rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 1px solid #262e3a;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 255, 195, 0.1);
+            border-color: #00ffc380;
+        }
+
+        .produto-nome {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #00ffc3;
+            margin-bottom: 0.8rem;
+        }
+
+        .produto-bio {
+            color: #b4c0d4;
+            font-size: 0.9rem;
+            line-height: 1.4;
+            margin-bottom: 1.2rem;
+        }
+
+        .btn-detalhes {
+            background: #1e2a3a;
+            border: none;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.8rem;
+            transition: 0.2s;
+            margin-right: 0.8rem;
+        }
+
+        .btn-detalhes:hover {
+            background: #00ffc3;
+            color: #0a0f1e;
+        }
+
+        .btn-link {
+            background: #2a3a4e;
+            border: none;
+            color: #00ffc3;
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.8rem;
+            transition: 0.2s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-link:hover {
+            background: #00ffc3;
+            color: #000;
+        }
+
+        /* MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.85);
+            backdrop-filter: blur(4px);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: #0f141cdd;
+            border: 1px solid #00ffc3;
+            border-radius: 1.5rem;
+            max-width: 500px;
+            width: 90%;
+            padding: 1.8rem;
+            color: #fff;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.5);
+        }
+
+        .modal-content h3 {
+            color: #00ffc3;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .modal-desc {
+            font-size: 1rem;
+            line-height: 1.5;
+            margin: 1rem 0;
+            white-space: pre-wrap;
+        }
+
+        .close-modal {
+            background: #ff5555;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            color: white;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            font-size: 0.8rem;
+            color: #4a5568;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>⚡ HARDWARE PENTEST ⚡</h1>
+        <p>ESP32 • SDR • HackRF • Jalapeno • Jammer • Microcontroladores</p>
+        <p style="font-size:0.8rem;">Links diretos de afiliado → Mercado Livre, Shopee, AliExpress</p>
+    </header>
+
+    <!-- SETOR 1: ESP DEVICES -->
+    <div class="setor">
+        <h2>📡 SETOR 1: ESP DEVICES</h2>
+        <div class="produtos-grid" id="esp-grid"></div>
+    </div>
+
+    <!-- SETOR 2: WIRELESS & RF -->
+    <div class="setor">
+        <h2>📻 SETOR 2: WIRELESS & RF (Jammer / Pentest RF)</h2>
+        <div class="produtos-grid" id="rf-grid"></div>
+    </div>
+    <footer>
+        🛒 Todos os links são de afiliado. Você é redirecionado para a loja oficial.<br>
+        Mini site 100% gratuito • Feito para pentesters e makers
+    </footer>
+</div>
+
+<!-- MODAL (aparece ao clicar em "Detalhes") -->
+<div id="modal" class="modal">
+    <div class="modal-content">
+        <h3 id="modal-titulo"></h3>
+        <div id="modal-descricao" class="modal-desc"></div>
+        <button class="close-modal" onclick="fecharModal()">Fechar</button>
+    </div>
+</div>
+
+<script>
+    // ---------- BASE DE DADOS DOS PRODUTOS ----------
+    // CADA PRODUTO TEM: nome, bio, descDetalhada, linkAfiliado
+    const produtos = {
+        // Setor ESP
+        esp: [
+            {
+                nome: "ESP32-S3 DevKitC",
+                bio: "Microcontrolador dual-core com WiFi/BT, ideal para Deauther, WiFi jammer educacional.",
+                descDetalhada: "ESP32-S3 com suporte a 2.4 GHz Wi-Fi e Bluetooth 5. Perfeito para rodar firmwares de pentest como EvilPortal, Deauther, e sniffing de pacotes. Tensão 3.3V, USB-C.",
+                link: "https://shope.ee/seudolink-esp32s3" // SUBSTITUA PELO SEU LINK AFILIADO
+            },
+            {
+                nome: "ESP8266 NodeMCU v3",
+                bio: "Pequeno, barato e eficaz para ataques de deautenticação e wardriving.",
+                descDetalhada: "ESP8266 com 4MB flash, compatível com Arduino IDE. Use com DSTIKE Deauther ou ESP_Multi_Beacon. Range surpreendente com antena externa.",
+                link: "https://mercadolivre.com/seudolink-nodemcu"
+            },
+            {
+                nome: "M5Stack Cardputer",
+                bio: "ESP32 com teclado e tela, ideal para pentest portátil de redes.",
+                descDetalhada: "Plataforma completa com display, teclado físico, slot microSD. Roda Evil Portal, wardriving e scripts de RF via módulo adicional.",
+                link: "https://shope.ee/m5stack-cardputer"
+            }
+        ],
+        // Setor RF / Wireless
+        rf: [
+            {
+                nome: "HackRF One + Portapack",
+                bio: "SDR transceptor 1MHz-6GHz - análise de RF, replay de sinais, jammer experimental.",
+                descDetalhada: "HackRF One original/clone com Portapack H2. Faça análise espectral, grave e replique controles, rastreie GSM, use como analisador de espectro. Inclui antenas.",
+                link: "https://mercadolivre.com/hackrf-one"
+            },
+            {
+                nome: " módulo Jammer 2.4GHz (ESP32 Deauther Kit)",
+                bio: "Kit educativo para entender vulnerabilidades WiFi (deauth, beacon flood).",
+                descDetalhada: "Kit pré-programado com interface OLED e botões. Modos: deauth attack, probe spam, beacon flood. Alcance de até 100m. Use APENAS em redes autorizadas.",
+                link: "https://shope.ee/jammer-esp-kit"
+            },
+            {
+                nome: "RFID/NFC Reader+Writer PN532",
+                bio: "Leitura/clonagem de cartões 13.56MHz, chaveiros, tags Mifare.",
+                descDetalhada: "PN532 com suporte a UART/I2C/SPI. Ideal para auditoria de controle de acesso. Compatível com libnfc e mfoc. Inclui antena e tags de teste.",
+                link: "https://mercadolivre.com/pn532-rfid"
+            },
+            {
+                nome: "CC1101 + Arduino Pro Mini",
+                bio: "Transmissor sub-1GHz (315/433/868/915MHz) para replay e bruteforce.",
+                descDetalhada: "Módulo CC1101 com amplificador. Grava e reproduz sinais de controle de portão, alarmes, sensores. Ótimo para pentest de IoT residencial.",
+                link: "https://shope.ee/cc1101-arduino"
+            }
+        ]
+    };
+
+    // Função para criar os cards dinamicamente
+    function criarCard(prod, setor) {
+        const card = document.createElement('div');
+        card.className = 'card';
+
+        const nomeEl = document.createElement('div');
+        nomeEl.className = 'produto-nome';
+        nomeEl.innerText = prod.nome;
+
+        const bioEl = document.createElement('div');
+        bioEl.className = 'produto-bio';
+        bioEl.innerText = prod.bio;
+
+        const botoesDiv = document.createElement('div');
+        botoesDiv.style.display = 'flex';
+        botoesDiv.style.gap = '0.5rem';
+        botoesDiv.style.marginTop = '0.8rem';
+
+        const btnDetalhes = document.createElement('button');
+        btnDetalhes.innerText = '🔍 Detalhes';
+        btnDetalhes.className = 'btn-detalhes';
+        btnDetalhes.onclick = () => {
+            abrirModal(prod.nome, prod.descDetalhada);
+        };
+
+        const btnComprar = document.createElement('a');
+        btnComprar.innerText = '🛒 Comprar via link';
+        btnComprar.className = 'btn-link';
+        btnComprar.href = prod.link;
+        btnComprar.target = '_blank';  // abre em nova aba
+        btnComprar.rel = 'noopener noreferrer';
+
+        botoesDiv.appendChild(btnDetalhes);
+        botoesDiv.appendChild(btnComprar);
+
+        card.appendChild(nomeEl);
+        card.appendChild(bioEl);
+        card.appendChild(botoesDiv);
+
+        return card;
+    }
+
+    // Carregar setor ESP
+    const espGrid = document.getElementById('esp-grid');
+    produtos.esp.forEach(prod => {
+        espGrid.appendChild(criarCard(prod, 'esp'));
+    });
+
+    // Carregar setor RF
+    const rfGrid = document.getElementById('rf-grid');
+    produtos.rf.forEach(prod => {
+        rfGrid.appendChild(criarCard(prod, 'rf'));
+    });
+
+    // ---------- MODAL ----------
+    const modal = document.getElementById('modal');
+    const modalTitulo = document.getElementById('modal-titulo');
+    const modalDesc = document.getElementById('modal-descricao');
+
+    function abrirModal(titulo, descricao) {
+        modalTitulo.innerText = titulo;
+        modalDesc.innerText = descricao;
+        modal.style.display = 'flex';
+    }
+
+    function fecharModal() {
+        modal.style.display = 'none';
+    }
+
+    // Fechar modal clicando fora do conteúdo
+    window.onclick = function(event) {
+        if (event.target === modal) {
+            fecharModal();
+        }
+    }
+</script>
+</body>
+</html>
